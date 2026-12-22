@@ -35,6 +35,9 @@ env:
 
 jobs:
   refresh:
+    # A fork inherits this schedule but not the data branch it publishes to, so the run could
+    # only fail there (ci/tests/test_scheduled_publication_guard.py). Dispatch works anywhere.
+    if: ${{ github.event_name != 'schedule' || github.repository == 'zackees/mimalloc-pprof' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out the generator
